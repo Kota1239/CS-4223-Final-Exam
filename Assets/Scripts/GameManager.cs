@@ -48,9 +48,7 @@ public class GameManager : MonoBehaviour
 
         if (level > NUM_LEVELS)
         {
-            // Start over again at level 1 once you have beaten all the levels
-            // You can also load a "Win" scene instead
-            LoadLevel(1);
+            SceneManager.LoadScene("Exit");
             return;
         }
 
@@ -81,10 +79,16 @@ public class GameManager : MonoBehaviour
         lives--;
 
         if (lives <= 0) {
-            NewGame();
+            SceneManager.LoadScene("Exit");
         } else {
             LoadLevel(level);
         }
+    }
+
+    private void Update()
+    {
+        Preferences.SetCurrentLivesPref(lives);
+        Preferences.SetCurrentScore(score);
     }
 
 }
